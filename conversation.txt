@@ -1,0 +1,102 @@
+--1. Summarize project
+I came up with a toy model of what constitute a plasmid and 
+    I imagine a plasmid to be a fixed sequence of components that have 
+    to follow some oredering and composition rules.
+
+I simulated 50 plamids that were by construction correctly design 
+    To do this: I applied a set of ordering rules that I predefined. 
+    (which mean they should express as intended in wetlab)
+
+I then simulated 50 additional plasmids that by construction that should not be correct.
+    To do this: I omited an ordering rule or composition rule 
+
+Then I wanted to assess, whether hand-written rules meant 
+    to distinguish a correctly constitute from incorrectly constitute plasmids
+
+
+
+
+
+--2. Tool to use
+Rejection sampling:
+Need:
+    1. Proposal distribution
+    2. Classifier 
+1 -> approximately right
+2 -> keep 1.n ? 
+
+Rejection sampling is solving for the problem would testing for membership or set include or exclusion
+Is much easier than generating by construction a correct example
+
+    1. make a proposa dis
+Take all the example in addgene (all parts)
+Throw them into a part.
+Try to combine them by random. (bad but has property)
+Keep one that agree by principle (soft or)
+
+1. pro of bayesian : Get better
+2. learn to be more efficient of making new plasmid
+    1. markov chain
+        Take a enhancer, do that meet the rule
+        Get up and dwon, try to know what is in the middle
+
+--3. Schedule: 
+what to do:
+    use pyro: make proposal distribution
+    classify them
+
+    define the resulting score as growh rate
+BIo rules used:
+    1. types
+    2. overlap multiplier = I(L, mode) = e^{-k* L}
+        Where:  
+            $L$: The length of the overlap in base pairs.
+            $k$: The "Interference Constant" (varies by mode).
+        Could improve: using detailed logic for reverse strand, I use square instead
+    3. burden = C * RBS * Promoter * Length; growth rate = normal expression/new expression
+    4. no restriction site: I assume that people would label without methylation site
+    5. I do not include punishment for same regulatory sequence (eq. same promoter)
+Simulation:
+    Plasmid constraints:
+    1. auto assign strength by:
+    2. assume host (we use in lab) is lab-used E.coli without methyl-dependent restriction enzyme (all blocked by methyl)
+       assume all restriction enzyme are incision not excision
+       EcoRI ($G \downarrow AATTC$): One of the most famous. It creates "sticky ends" (overhangs) that make it easy to ligate (glue) DNA together.
+       BamHI ($G \downarrow GATCC$): Often used in tandem with EcoRI to ensure a gene is inserted in the correct direction (Directional Cloning).
+       HindIII ($A \downarrow AGCTT$): Another classic "sticky end" cutter used for building complex multi-gene circuits.
+    3. SInce the backbone are not labeled, I cannot use gebank data to simulate
+    Dataset A (important):
+        Constructed valid vs invalid
+
+        Purpose: sanity check
+        Should be separable
+
+    Dataset B (more important):
+        Random + rejection sampling
+
+        Purpose: real distribution
+        Should produce a spectrum
+
+--4. In future work: 
+idea: to sample sequence that might 
+    and test them in the lab and we can improve the classfier
+idea2: We decide to use simple model of cell burden (focus on ribosome),
+    we may change to COBRApy model (more comprehensive).
+idea3: More host related information (eg. burden -> growth threshold),
+idea4: Use table to represent real strength of parts
+idea5: get better modeled data and implement the order part
+idea6: We assume that virus part like LTR and IRES are not used
+        LTR is for inserting gene into chromosome
+idea7: I avoid thinking about host specific res enzyme and regulatory/cut site in other operation
+
+
+ 1. taking notes
+ 2. thinking on the approach on our own
+ 3. when getting feedback -> polish the thinking
+    express from the top
+
+figure: 
+    tag the reason of failing (for invalid plasmids)
+
+    
+
